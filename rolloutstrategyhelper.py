@@ -23,13 +23,13 @@ class RolloutStrategyHelper:
                     if game_state.game_board[i][j] == 0:
                         return game_state.reverse_move_map[(i, j)]
 
-        diagonal = [game_state.game_board.trace()]
+        diagonal = game_state.game_board.trace()
         if diagonal == winning_number_minus_one:
             for i in range(0, game_state.board_size):
                 if game_state.game_board[i][i] == 0:
                     return game_state.reverse_move_map[(i, i)]
 
-        inv_diagonal = [game_state.game_board[::-1].trace()]
+        inv_diagonal = game_state.game_board[::-1].trace()
         if inv_diagonal == winning_number_minus_one:
             for i in range(0, game_state.board_size):
                 if game_state.game_board[i][(game_state.board_size - 1) - i] == 0:
@@ -55,13 +55,13 @@ class RolloutStrategyHelper:
                     if game_state.game_board[i][j] == 0:
                         return game_state.reverse_move_map[(i, j)]
 
-        diagonal = [game_state.game_board.trace()]
+        diagonal = game_state.game_board.trace()
         if diagonal == winning_number_minus_one:
             for i in range(0, game_state.board_size):
                 if game_state.game_board[i][i] == 0:
                     return game_state.reverse_move_map[(i, i)]
 
-        inv_diagonal = [game_state.game_board[::-1].trace()]
+        inv_diagonal = game_state.game_board[::-1].trace()
         if inv_diagonal == winning_number_minus_one:
             for i in range(0, game_state.board_size):
                 if game_state.game_board[i][(game_state.board_size - 1) - i] == 0:
