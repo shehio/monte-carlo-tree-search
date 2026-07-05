@@ -58,7 +58,7 @@ class GameState:
             self.winner = self.players[1]
 
         zeros_indices, = np.where(self.game_board.flatten() == 0)
-        if len(zeros_indices) == 0:
+        if self.winner is None and len(zeros_indices) == 0:
             self.winner = SingletonDrawPlayer
 
         return self.winner is not None
