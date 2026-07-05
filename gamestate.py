@@ -5,7 +5,7 @@ from drawplayer import SingletonDrawPlayer
 
 
 class GameState:
-    def __init__(self, players: np.array, turn: int, game_board: np.array()):
+    def __init__(self, players: np.ndarray, turn: int, game_board: np.ndarray):
         assert (turn == -1 or turn == 1)
         self.board_size = len(game_board)
         self.game_board = game_board
@@ -13,7 +13,7 @@ class GameState:
         self.turn = turn
         self.winner = None
         self.move_map = dict(map(
-            lambda x: (x, (np.int(x / self.board_size), x % self.board_size)),
+            lambda x: (x, (int(x / self.board_size), x % self.board_size)),
             list(range(0, self.board_size ** 2))))
         self.reverse_move_map = {value: key for (key, value) in self.move_map.items()}
 
