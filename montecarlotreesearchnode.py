@@ -75,7 +75,7 @@ class MonteCarloTreeSearchNode:
         # One thing to try is wins - loses.
         if self.visits == 0:
             return np.inf
-        # A draw is worth half a win. Counted as zero, it looks as bad as a loss, and the search gambles on lost positions.
+        # A draw is worth half a win. Counted as zero, it looks as bad as a loss, and the search takes needless risks.
         points = self.wins[self.parent.game_state.current_player] + 0.5 * self.wins[SingletonDrawPlayer]
         return points / self.visits
 
