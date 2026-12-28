@@ -14,6 +14,7 @@ Each MCTS move runs the four classic phases for a configurable number of simulat
 
 1. **Selection** — walk down the tree picking the child with the highest UCT value
    `win_ratio + c * sqrt(ln(parent_visits) / child_visits)`, with `c = sqrt(2)`.
+   A draw counts as half a win.
 2. **Expansion** — add one untried move as a new child node.
 3. **Rollout** — play the game out with a lightweight heuristic (take a winning move,
    otherwise block the opponent's winning move, otherwise move randomly).

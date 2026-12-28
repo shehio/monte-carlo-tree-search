@@ -3,6 +3,7 @@ from unittest import mock
 
 import numpy as np
 
+from drawplayer import SingletonDrawPlayer
 from gamestate import GameState
 from minimax import Minimax
 from montecarlotreesearch import MonteCarloTreeSearch
@@ -70,6 +71,13 @@ class SearchTests(unittest.TestCase):
     def test_search_needs_at_least_one_simulation(self):
         with self.assertRaisesRegex(ValueError, 'at least 1'):
             MonteCarloTreeSearch.get_best_move(make_state(np.zeros((3, 3)), turn=1), 0)
+
+    def test_draw_is_worth_half_a_win(self):
+        root = MonteCarloTreeSearchNode(make_state(np.zeros((3, 3)), turn=1), None)
+        child = root.expand()
+        child.backpropagate(SingletonDrawPlayer)
+        child.backpropagate(root.game_state.players[1])
+        self.assertEqual(child.win_ratio, 0.25)
 
     def test_finished_game_is_terminal_before_any_rollout(self):
         won = make_state([[1, 1, 1], [-1, -1, 0], [0, 0, 0]], turn=-1)

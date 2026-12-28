@@ -55,7 +55,6 @@ class MonteCarloTreeSearchNode:
         if self.parent is not None:
             self.parent.backpropagate(who_won)
 
-    # This ratio tries to maximize the winning. It doesn't try to minimize losing.
     def select_child_with_max_ucb(self, c) -> MonteCarloTreeSearchNode:
         ucb_values = list(map(lambda child: MonteCarloTreeSearchNode.get_ucb(child, c), self.children))
         return self.children[np.argmax(ucb_values)]
@@ -76,7 +75,9 @@ class MonteCarloTreeSearchNode:
         # One thing to try is wins - loses.
         if self.visits == 0:
             return np.inf
-        return self.wins[self.parent.game_state.current_player] / self.visits
+        # A draw is worth half a win. Counted as zero, it looks as bad as a loss, and the search gambles on lost positions.
+        points = self.wins[self.parent.game_state.current_player] + 0.5 * self.wins[SingletonDrawPlayer]
+        return points / self.visits
 
     @property
     def is_fully_expanded(self):
