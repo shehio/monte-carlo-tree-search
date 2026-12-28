@@ -84,7 +84,7 @@ class MonteCarloTreeSearchNode:
 
     @property
     def is_terminal(self):
-        return self.game_state.winner is not None
+        return self.game_state.is_game_over
 
     def __get_self_ucb(self, c=np.sqrt(2)):
         if self.parent is not None:

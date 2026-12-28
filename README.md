@@ -19,7 +19,7 @@ Each MCTS move runs the four classic phases for a configurable number of simulat
    otherwise block the opponent's winning move, otherwise move randomly).
 4. **Backpropagation** — propagate the rollout result back up to the root.
 
-The final move is chosen greedily (`c = 0`, exploitation only).
+The final move is the most visited one, with the win ratio breaking ties.
 
 #### How to run
 Requires Python 3.10+ and numpy.

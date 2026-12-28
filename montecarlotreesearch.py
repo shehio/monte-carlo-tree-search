@@ -11,6 +11,8 @@ class MonteCarloTreeSearch:
     # Note that, at number_of_simulation = inf, MCTS --> Minimax.
     @staticmethod
     def get_best_move(game_state: GameState, number_of_simulation=100):
+        if number_of_simulation < 1:
+            raise ValueError('number_of_simulation must be at least 1')
         root = MonteCarloTreeSearchNode(game_state, None)
         for i in range(number_of_simulation):
             logging.debug(f'\nIteration number: {i + 1}')
@@ -20,8 +22,9 @@ class MonteCarloTreeSearch:
 
         MonteCarloTreeSearch.__print_tree(root)
 
-        # When finally choosing an action, we shouldn't be exploring.
-        return root.select_child_with_max_ucb(c=0).action
+        # When finally choosing an action, we shouldn't be exploring. Take the most visited child: a high win ratio over
+        # one or two visits may be luck. The win ratio only breaks ties.
+        return max(root.children, key=lambda child: (child.visits, child.win_ratio)).action
 
     @staticmethod
     def __print_tree(root: MonteCarloTreeSearchNode):

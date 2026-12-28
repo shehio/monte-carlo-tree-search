@@ -1,10 +1,12 @@
 import unittest
+from unittest import mock
 
 import numpy as np
 
 from gamestate import GameState
 from minimax import Minimax
 from montecarlotreesearch import MonteCarloTreeSearch
+from montecarlotreesearchnode import MonteCarloTreeSearchNode
 from player import Player
 from rolloutstrategyhelper import RolloutStrategyHelper
 
@@ -48,6 +50,33 @@ class RolloutStrategyTests(unittest.TestCase):
 
 
 class SearchTests(unittest.TestCase):
+    def setUp(self):
+        np.random.seed(0)
+
+    def test_final_move_is_the_most_visited_not_the_luckiest(self):
+        game_state = make_state(np.zeros((3, 3)), turn=1)
+
+        def fake_select(root, c):
+            if not root.children.size:
+                for action, visits, wins in ((0, 1, 1), (1, 40, 36)):
+                    child = MonteCarloTreeSearchNode(game_state.make_move(action), root, action)
+                    child.visits, child.wins[game_state.current_player] = visits, wins
+                    root.children = np.append(root.children, child)
+            return root
+
+        with mock.patch.object(MonteCarloTreeSearchNode, 'select', fake_select):
+            self.assertEqual(MonteCarloTreeSearch.get_best_move(game_state, 1), 1)
+
+    def test_search_needs_at_least_one_simulation(self):
+        with self.assertRaisesRegex(ValueError, 'at least 1'):
+            MonteCarloTreeSearch.get_best_move(make_state(np.zeros((3, 3)), turn=1), 0)
+
+    def test_finished_game_is_terminal_before_any_rollout(self):
+        won = make_state([[1, 1, 1], [-1, -1, 0], [0, 0, 0]], turn=-1)
+        node = MonteCarloTreeSearchNode(won, None)
+        self.assertTrue(node.is_terminal)
+        self.assertIs(node.select(c=1), node)
+
     def test_mcts_takes_the_immediate_win(self):
         game_state = make_state([[1, 1, 0], [-1, -1, 0], [0, 0, 0]], turn=1)
         self.assertEqual(MonteCarloTreeSearch.get_best_move(game_state, 200), 2)
